@@ -1,0 +1,59 @@
+# ✅ FINAL V2 AUDIT CHECKLIST
+
+## 1️⃣ Concurrency Safety (Hard Requirement)
+- [x] Optimistic locking on execution
+- [x] Optimistic locking on step state (if separate table)
+- [x] No silent overwrites
+- [x] Conflicts handled gracefully (retry or fail)
+
+## 2️⃣ Step Isolation
+- [x] Throwable caught in executor
+- [x] Engine thread never dies
+- [x] Worker continues after step failure
+- [x] Failure reason persisted
+
+## 3️⃣ Retry System
+- [x] Configurable max attempts
+- [x] Backoff strategy (at least fixed or exponential)
+- [x] Retry count persisted
+- [x] Retry stops at max attempts
+- [x] Transient vs permanent failure distinction (optional but good)
+
+## 4️⃣ Dead Letter Handling
+- [x] Permanently failed steps recorded
+- [x] Not retried infinitely
+- [x] Execution marked FAILED safely
+- [x] Can be inspected later
+
+## 5️⃣ Idempotency & Recovery
+- [x] If worker crashes mid-step, can it resume safely?
+- [x] Is step re-execution safe?
+- [x] Are duplicate executions prevented?
+- [x] Is execution restart safe after engine restart?
+
+## 6️⃣ Transaction Boundaries
+- [x] fetch → execute → persist → commit (Atomic)
+- [x] No partial state
+- [x] No “RUNNING forever” execution if crash happens
+
+## 7️⃣ Scheduler/Worker Safety
+- [x] No double picking of same execution
+- [x] Safe locking or status marking
+- [x] Graceful shutdown supported
+- [x] Long-running execution handled
+
+## 8️⃣ Observability (Minimum Production Standard)
+- [x] Execution logs
+- [x] Step-level logs
+- [x] Failure reason stored
+- [x] Execution timestamps
+- [x] Status history
+
+## ⚠️ The One Thing People Forget
+- [x] Step timeout?
+- [x] Execution timeout?
+- [x] Stuck detection?
+
+## 🎯 Status
+**V2 is COMPLETE.**
+We now have a concurrency-safe, failure-resilient, restart-safe workflow engine core.
